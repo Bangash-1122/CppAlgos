@@ -17,40 +17,83 @@ class Solution {
 public:
     int singleNonDuplicate(vector<int>& nums) {
         int n = nums.size();
-        if (n == 1) return nums[0]; // If there's only one element, return it
 
-        int left = 0,
-        right = n - 1;
+        // Base case: Array contains only one element
+        if (n == 1) return nums[0];
+
+        // Initialize binary search boundaries
+        int left = 0, right = n - 1;
+
         while (left <= right) {
+
+            // Calculate the middle index
             int mid = left + (right - left) / 2;
 
+            // Handle the first index
+            if (mid == 0) {
+                if (nums[mid] != nums[mid + 1])
+                    return nums[mid];
 
-if (mid == 0 && nums[mid] != nums[mid]) return nums[mid]; // The single element is at the beginning
-            if (mid == n - 1 && nums[mid] != nums[mid - 1]) return nums[mid]; // The single element is at the end
-
-            if(nums[mid -1] != nums[mid] && nums[mid] != nums[mid + 1]) return nums[mid]; // The single element is found
-
-        if(mid % 2 == 0) {
-            if(nums[mid -1] == nums[mid]) {
-                right = mid - 1; // The single element is in the left half
-            } else {
-                left = mid + 1; // The single element is in the right half
+                left = mid + 1;
+                continue;
             }
-        } else {
-                if(nums[mid -1] == nums[mid]) {
-                    left = mid + 1; // The single element is in the right half
+
+            // Handle the last index
+            if (mid == n - 1) {
+                if (nums[mid] != nums[mid - 1])
+                    return nums[mid];
+
+                right = mid - 1;
+                continue;
+            }
+
+            // Check whether the middle element is unique
+            if (nums[mid - 1] != nums[mid] &&
+                nums[mid] != nums[mid + 1])
+                return nums[mid];
+
+            // Case 1: Middle index is even
+            if (mid % 2 == 0) {
+
+                if (nums[mid - 1] == nums[mid]) {
+
+                    // Pairing pattern is broken
+                    // Search in the left half
+                    right = mid - 1;
+
                 } else {
-                    right = mid - 1; // The single element is in the left half
+
+                    // Pairing pattern is correct
+                    // Search in the right half
+                    left = mid + 1;
                 }
+
+            } else {
+
+                // Case 2: Middle index is odd
+                if (nums[mid - 1] == nums[mid]) {
+
+                    // Pairing pattern is correct
+                    // Search in the right half
+                    left = mid + 1;
+
+                } else {
+
+                    // Pairing pattern is broken
+                    // Search in the left half
+                    right = mid - 1;
+                }
+            }
         }
-        }
-        return nums[left]; // The single element is found
+
+        // Unreachable for valid problem inputs
+        return -1;
     }
 };
 
 int main() {
 
-     vector<int> nums = {1, 1, 2, 3, 3, 4, 4, 8, 8};
+    vector<int> nums = {1, 1, 2, 3, 3, 4, 4, 8, 8};
 
     Solution obj;
 
@@ -59,7 +102,7 @@ int main() {
     return 0;
 }
 
-/ Expected output
+// Expected output
 // Output: 2
 
 
