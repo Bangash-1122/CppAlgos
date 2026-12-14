@@ -49,6 +49,13 @@ if (mid == 0 && nums[mid] != nums[mid]) return nums[mid]; // The single element 
 };
 
 int main() {
+
+     vector<int> nums = {1, 1, 2, 3, 3, 4, 4, 8, 8};
+
+    Solution obj;
+
+    cout << "Output: " << obj.singleNonDuplicate(nums) << endl;
+
     return 0;
 }
 
