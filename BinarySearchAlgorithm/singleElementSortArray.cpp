@@ -8,3 +8,18 @@
 // Input: nums = [1,1,2,3,3,4,4,8,8]
 // Output: 2
 // ****
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+class Solution {
+public:
+    int singleNonDuplicate(vector<int>& nums) {
+        int n = nums.size();
+        if (n == 1) return nums[0]; // If there's only one element, return it
+
+        int left = 0,
+        right = n - 1;
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
