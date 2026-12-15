@@ -22,3 +22,11 @@ bool isValid(vector<int>& arr, int n, int m, int maxAllowedPages) {
 
     return studentCount > m ? false : true; // Check if the number of students used is within the limit
 };
+
+int allocateBooks(vector<int>& arr, int n, int m) {   //O(logN * n)
+    if(m > n) return -1; //more students than books
+
+    int sum = 0;
+    for (int i = 0; i < n; i++) { //O(n)
+        sum += arr[i];
+    }
