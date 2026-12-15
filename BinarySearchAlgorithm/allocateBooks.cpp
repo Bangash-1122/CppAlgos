@@ -30,3 +30,20 @@ int allocateBooks(vector<int>& arr, int n, int m) {   //O(logN * n)
     for (int i = 0; i < n; i++) { //O(n)
         sum += arr[i];
     }
+
+    int ans = -1;
+    int st = 0, end = sum; //range of possible ans
+
+    while (st <= end) {  // O(logN * n)
+        int  mid = st + (end - st) / 2; //mid is the max number of pages a student can read
+
+        if (isValid(arr, n, m, mid)) {
+            ans = mid;
+            end = mid - 1; //try to find a smaller max number of pages
+        } else {
+            st = mid + 1; //increase the max number of pages
+        }
+    }
+
+    return ans;
+};
