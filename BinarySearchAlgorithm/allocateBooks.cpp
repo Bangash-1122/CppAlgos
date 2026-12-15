@@ -11,10 +11,14 @@ bool isValid(vector<int>& arr, int n, int m, int maxAllowedPages) {
             return false; // A single book has more pages than allowed
         }
 
-if (pages + arr[i] > maxAllowedPages) {
+        if (pages + arr[i] > maxAllowedPages) {
             studentCount++; // Allocate to next student
             pages = arr[i]; // Reset pages for the new student
 
         } else {
             pages += arr[i]; // Continue allocating to the current student
         }
+    }
+
+    return studentCount > m ? false : true; // Check if the number of students used is within the limit
+};
