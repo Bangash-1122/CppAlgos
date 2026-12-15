@@ -47,3 +47,13 @@ int allocateBooks(vector<int>& arr, int n, int m) {   //O(logN * n)
 
     return ans;
 };
+
+int main() {
+    vector<int> arr = {15, 17, 20}; // 32
+    int n = 4, m = 2;
+
+    cout << allocateBooks(arr, n, m) << endl;
+    return 0;
+}
+
+// the ans is 32 Time Complexity O(kogN * n);
