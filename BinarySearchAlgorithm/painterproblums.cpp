@@ -44,5 +44,26 @@ bool isPossible(const vector<int>& arr, int n,
     // Check whether the required number of
     // painters is within the available limit
     return painterCount <= m;
+
+  // Find the minimum possible painting time
+// using Binary Search on Answer.
+long long minTimeToPaint(const vector<int>& arr,
+                        int n, int m) {
+
+    long long sum = 0;
+    long long maxVal = 0;
+
+    // Calculate the total painting time
+    // and find the largest individual board
+    for (int i = 0; i < n; i++) {
+        sum += arr[i];
+        maxVal = max(maxVal, (long long)arr[i]);
+    }
+
+    // Minimum possible time: largest board
+    // Maximum possible time: sum of all boards
+    long long st = maxVal;
+    long long end = sum;
+    long long ans = -1;
 }
 
