@@ -107,4 +107,25 @@ int main() {
     return 0;
 };
 
+// 4. Visual explanation
+// Input: arr = {10, 20, 30, 40}, m = 2
+// Optimal board distribution10
+
+// 20
+
+// 30
+
+// 40
+
+
+// Painter 1
+// 60 units
+// 10 + 20 + 30
+// Painter 2
+// 40 units
+// 40
+
+// Minimum completion timemax(60, 40) = 60
+
+
 
