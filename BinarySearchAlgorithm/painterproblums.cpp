@@ -92,5 +92,19 @@ long long minTimeToPaint(const vector<int>& arr,
 
     // Return the minimum possible painting time
     return ans;
-}
+};
+
+int main() {
+
+    // Painting time required for each board
+    vector<int> arr = {10, 20, 30, 40};
+
+    int n = arr.size();  // Number of boards
+    int m = 2;           // Number of painters
+
+    cout << "Minimum time required to paint all boards: " << minTimeToPaint(arr, n, m) << endl;
+
+    return 0;
+};
+
 
