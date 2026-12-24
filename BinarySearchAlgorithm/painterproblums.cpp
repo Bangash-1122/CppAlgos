@@ -8,3 +8,12 @@
 #include <vector>
 #include <algorithm>
 using namespace std;
+
+// Check whether all boards can be painted
+// by m painters within maxAllowedTime.
+// Time Complexity: O(n)
+bool isPossible(const vector<int>& arr, int n,
+                int m, long long maxAllowedTime) {
+
+    int painterCount = 1;
+    long long time = 0;
