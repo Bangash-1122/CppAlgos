@@ -66,4 +66,31 @@ long long minTimeToPaint(const vector<int>& arr,
     long long end = sum;
     long long ans = -1;
 }
+  // Apply binary search
+    while (st <= end) {
+
+        // Calculate the middle value safely
+        long long mid = st + (end - st) / 2;
+
+        // Check whether painting is possible
+        // within mid amount of time
+        if (isPossible(arr, n, m, mid)) {
+
+            // Store the current possible answer
+            ans = mid;
+
+            // Search the left half for a smaller time
+            end = mid - 1;
+        }
+        else {
+
+            // Current time is insufficient
+            // Search the right half for a larger time
+            st = mid + 1;
+        }
+    }
+
+    // Return the minimum possible painting time
+    return ans;
+}
 
