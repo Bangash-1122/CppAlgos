@@ -17,3 +17,18 @@ bool isPossible(const vector<int>& arr, int n,
 
     int painterCount = 1;
     long long time = 0;
+
+  // Traverse all boards
+    for (int i = 0; i < n; i++) {
+
+        // Check whether the current painter
+        // can paint the next board
+        if (time + arr[i] <= maxAllowedTime) {
+            time += arr[i];
+        }
+        else {
+            // Assign the board to a new painter
+            painterCount++;
+
+            // Start the workload of the new painter
+            time = arr[i];
