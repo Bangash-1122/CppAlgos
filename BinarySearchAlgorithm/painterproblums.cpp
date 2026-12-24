@@ -44,8 +44,10 @@ bool isPossible(const vector<int>& arr, int n,
     // Check whether the required number of
     // painters is within the available limit
     return painterCount <= m;
+}
 
-  // Find the minimum possible painting time
+
+// Find the minimum possible painting time
 // using Binary Search on Answer.
 long long minTimeToPaint(const vector<int>& arr,
                         int n, int m) {
@@ -65,8 +67,8 @@ long long minTimeToPaint(const vector<int>& arr,
     long long st = maxVal;
     long long end = sum;
     long long ans = -1;
-}
-  // Apply binary search
+
+    // Apply binary search
     while (st <= end) {
 
         // Calculate the middle value safely
@@ -94,6 +96,7 @@ long long minTimeToPaint(const vector<int>& arr,
     return ans;
 };
 
+
 int main() {
 
     // Painting time required for each board
@@ -106,6 +109,8 @@ int main() {
 
     return 0;
 };
+
+
 
 // 4. Visual explanation
 // Input: arr = {10, 20, 30, 40}, m = 2
@@ -127,5 +132,24 @@ int main() {
 
 // Minimum completion timemax(60, 40) = 60
 
-
-
+// Both painters work simultaneously. Therefore, the total completion time is determined by the painter with the largest workload.
+// 5. Binary search dry run
+// We calculate the search range:
+// - st = max(arr) = 40
+// - end = sum(arr) = 100
+// Start	End	Mid	Painters required	Possible?
+// 40	100	70	2	Yes
+// 40	69	54	3	No
+// 55	69	62	2	Yes
+// 55	61	58	3	No
+// 59	61	60	2	Yes
+// 59	59	59	3	No
+// Final answer: 60
+// 6. Time and space complexity
+// Operation	Complexity
+// Calculate sum and maximum	O(n)
+// isPossible()	O(n)
+// Binary search	O(log S)
+// Overall time complexity	O(n log S)
+// Auxiliary space complexity	O(1)
+// Here, S represents the sum of all board lengths.
