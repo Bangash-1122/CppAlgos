@@ -32,3 +32,12 @@ bool isPossible(const vector<int>& arr, int n,
 
             // Start the workload of the new painter
             time = arr[i];
+
+          
+            // If more than m painters are required,
+            // the current maximum time is not possible
+            if (painterCount > m) {
+                return false;
+            }
+        }
+    }
